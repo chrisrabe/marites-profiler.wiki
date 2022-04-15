@@ -6,25 +6,32 @@ Welcome to the Marites Profiler Wiki!
 
 ## <a name="about"></a>About
 
+### The team
+
+- [Chris Rabe](https://www.linkedin.com/in/chrisrabe1/)
 
 ### What is personalisation?
 
-Personalisation is when businesses or websites tailor their offerings based on a user's preference. [It is proven to provide many benefits](https://blog.useproof.com/9-benefits-of-website-personalization) for businesses and their customers. It can result in better conversions, improved customer loyalty, better user experience, and higher retention. 
+Personalisation refers to the process of businesses or websites tailoring their offerings based on a user's preference. [It is proven to provide many benefits](https://blog.useproof.com/9-benefits-of-website-personalization) for businesses and their customers. It can result in better conversions, improved customer loyalty, better user experience, increased sales, and higher retention. 
 
 Most businesses approach personalisation in two ways; historical based personalisation and session based personalisation. 
 
-Historical based personalisation is when business websites analyse the user's activity since their account was created to provide tailored recommendations. The more the user uses the application, the better the recommendations get. Music recommendations by Spotify is an example of this.
+Historical based personalisation is when applications analyse the user's activity since their account was created to provide tailored recommendations. The more the user uses the application, the better the recommendations get. Music recommendations by Spotify is an example of this.
 
-Session based personalisation is when businesses provide recommendations based on the user's activity in their current session. For example, whenever you're browsing items in Amazon, the website slowly starts recommending items that are based on what you've recently searched.
+Session based personalisation is when applications provide recommendations based on the user's activity in their current session. For example, whenever you're browsing items in Amazon, the website slowly starts recommending items that are based on what you've recently searched.
 
-Businesses generally use a combination of both to reap its benefits.
+Businesses generally use a combination of both to reap its benefits. Personalisation is generally applied to businesses which involves some form of advertising on their content or products. Examples of this are news websites, social media websites, blogs or e-commerce applications.
 
 ### The problem
-Personalisation is a challenge when users don't spend too long in the application. At the time of writing this, I currently work as a full stack software engineer at a global travel industry. We recently released a new feature that allows users to register for our sites to receive recommendations and rewards. 
+_Personalisation take long when users don't spend enough time using the application._ At the time of writing this, I currently work as a full stack engineer in a global travel industry company. During my time working there, I learnt that timing is an extremely important factor to generating sales. We need to be able to present the right content at the right time to attract user interest.
 
-Our current approach to recommendations (generic travel deals that are backed by marketer research) produce sales, however we can theoretically generate more if these recommendations are personalised.
+We recently released a new feature which allows users to register for our site to receive travel recommendations and rewards. Our current recommendations are based on marketers' research. This currently generates sales but adding a personalisation capability may theoretically yield better results.
 
 ### The solution
+In this hackathon, I tried to explore whether it's possible to personalise a user's experience **when the user creates their account** and **without asking them long and tedious questionnaires** at the beginning.
 
+Coincidentally, [Amazon released a new feature for Amazon Comprehend called Targeted Sentimental Analysis](https://aws.amazon.com/blogs/machine-learning/extract-granular-sentiment-in-text-with-amazon-comprehend-targeted-sentiment/) last month at the time of writing this. This feature uses NLP to extract key terms from a piece of text and the user's sentiment towards those terms.
+
+My solution (the Marites Profiler) would use this new feature to determine the user's overall interest by analysing their Twitter posts and the posts of their followers. This data is placed into Tigergraph so that I can retrieve the relationships in an efficient manner.
 
 ## <a name="getting-started"></a>Getting Started
