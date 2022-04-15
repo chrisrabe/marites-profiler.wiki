@@ -28,10 +28,10 @@ _Personalisation take long when users don't spend enough time using the applicat
 We recently released a new feature which allows users to register for our site to receive travel recommendations and rewards. Our current recommendations are based on marketers' research. This currently generates sales but adding a personalisation capability may theoretically yield better results.
 
 ### The solution
-In this hackathon, I tried to explore whether it's possible to personalise a user's experience **when the user creates their account** and **without asking them long and tedious questionnaires** at the beginning.
+In this hackathon, I tried to explore whether it's possible to personalise a user's experience **as soon as they create their account**. Most companies generally address this by asking the user a long-winded questionnaire. I wanted to make sure that users also do not have to go through that process.
 
-Coincidentally, [Amazon released a new feature for Amazon Comprehend called Targeted Sentimental Analysis](https://aws.amazon.com/blogs/machine-learning/extract-granular-sentiment-in-text-with-amazon-comprehend-targeted-sentiment/) last month at the time of writing this. This feature uses NLP to extract key terms from a piece of text and the user's sentiment towards those terms.
+At the time of writing this, [Amazon released a new feature for Amazon Comprehend called Targeted Sentimental Analysis](https://aws.amazon.com/blogs/machine-learning/extract-granular-sentiment-in-text-with-amazon-comprehend-targeted-sentiment/) last month. This feature uses NLP to extract key terms from a piece of text and the user's sentiment towards those terms.
 
-My solution (the Marites Profiler) would use this new feature to determine the user's overall interest by analysing their Twitter posts and the posts of their followers. This data is placed into Tigergraph so that I can retrieve the relationships in an efficient manner.
+My solution (the Marites Profiler) would use this new feature to determine the user's overall interest by analysing their Twitter posts and the posts of their followers. This data is placed into Tigergraph so that I can retrieve the relationships between users and interests in an efficient manner.
 
 ## <a name="getting-started"></a>Getting Started
