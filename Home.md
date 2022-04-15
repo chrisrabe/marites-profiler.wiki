@@ -98,22 +98,27 @@ TG_SECRET=XXX # tigergraph secret
 
 #### Step 3: Bypass Tigergraph free-tier service limits
 
-By default, the free version of Tigergraph comes with a [service limit](https://docs.tigergraph.com/cloud/reference/service-limits) where the instance automatically turns off after 1 hour of no activity, and deleted after 7 days of no activity. Users have to manually turn them on. This kinda sucks for demo purposes because you'd have to keep a vigilant eye on whether the instance is turned on. Luckily, [heroku workers](https://devcenter.heroku.com/articles/background-jobs-queueing) is here to save the day.
+By default, the free version of Tigergraph comes with a [service limit](https://docs.tigergraph.com/cloud/reference/service-limits) where the instance automatically turns off after 1 hour of no activity, and deleted after 7 days of no activity. Users have to manually turn them on. This kinda sucks for demo purposes because you'd have to keep a vigilant eye on whether the instance is turned on. Luckily, [heroku workers](https://devcenter.heroku.com/articles/background-jobs-queueing) are here to save the day.
 
-1. Log into heroku `heroku login`
-2. Create a new app `heroku create -a marites-worker`
-3. Initialise git locally `git init`
-4. Create heroku remote `heroku git:remote -a marites-worker`
-5. Add everything to repo `git add .`
-6. Commit `git commit -m "create worker"`
-7. Push to heroku `git push heroku master`
+1. Go into `marites-worker` folder
+2. Log into heroku `heroku login`
+3. Create a new app `heroku create -a marites-worker`
+4. Initialise git locally `git init`
+5. Create heroku remote `heroku git:remote -a marites-worker`
+6. Add everything to repo `git add .`
+7. Commit `git commit -m "create worker"`
+8. Push to heroku `git push heroku master`
 
-8. Go into your Heroku dashboard and select your application
-9. Go into settings and configure your environment variables
+9. Go into your Heroku dashboard and select your application
+10. Go into settings and configure your environment variables
 
 ![Screen Shot 2022-04-15 at 6 16 52 pm](https://user-images.githubusercontent.com/11940900/163545193-55126d32-85db-4f03-bf39-281d2d303df8.png)
 
-10. Set environment variables for `TG_HOST` and `TG_PASSWORD`
+11. Set environment variables for `TG_HOST` and `TG_PASSWORD`
+
+#### Step 4: Set up your frontend
+
+WIP.
 
 ## <a name="architecture"></a>Architecture
 
