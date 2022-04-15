@@ -32,7 +32,7 @@ In this hackathon, I tried to explore whether it's possible to personalise a use
 
 At the time of writing this, [Amazon released a new feature for Amazon Comprehend called Targeted Sentimental Analysis](https://aws.amazon.com/blogs/machine-learning/extract-granular-sentiment-in-text-with-amazon-comprehend-targeted-sentiment/) last month. This feature uses NLP to extract key terms from a piece of text and the user's sentiment towards those terms.
 
-My solution (the Marites Profiler) would use this new feature to determine the user's overall interest by analysing their Twitter posts and the posts of their followers. This data is placed into Tigergraph so that I can retrieve the relationships between users and interests in an efficient manner.
+My solution (the Marites Profiler) would use this new feature to determine the user's overall interest by analysing their Twitter posts and the posts of their followers. This data is placed into Tigergraph so that I can retrieve the relationships between users, their interests and related content in an efficient manner.
 
 ## <a name="getting-started"></a>Getting Started
 
@@ -116,3 +116,32 @@ By default, the free version of Tigergraph comes with a [service limit](https://
 10. Set environment variables for `TG_HOST` and `TG_PASSWORD`
 
 ## <a name="architecture"></a>Architecture
+
+![Screen Shot 2022-04-15 at 6 20 34 pm](https://user-images.githubusercontent.com/11940900/163545496-dd6ee867-a5ef-43e9-bbca-554f01c1e4fe.png)
+
+- The frontend application communicates to the serverless functions through an API Gateway
+
+- The API gateway supports three endpoints
+    - POST /analyse -> to extract information about a user from Twitter
+    - GET /user/:id -> to retrieve information about a user from Tigergraph
+    - GET /news -> to retrieve aggregated news (note: this can be exchanged to other content)
+
+- When the user enters a new username from the Frontend, it first tries to retrieve the user and their interest from Tigergraph
+- If no results retrieved from Tigergraph, it sends a POST request to the analyse function and redirects the user to the home page
+- If the user has information but no followers, it uses the current information from Tigergraph to provide personalised experience
+- The user is repeatedly polled from the frontend every five minutes to ensure up-to-date information (in an actual environment, we probably don't want to do this because it increases AWS billing costs)
+
+- When a request is sent to the /analyse function, 
+    - it retrieves all Twitter post of the specified user and its followers. 
+    - it cleans the data that will be sent to Tigergraph and AWS Comprehend
+    - it extracts the text from the cleaned data into a text buffer
+    - it sends the text buffer into the input S3 bucket for further analysis
+    - it sends the posts, users and following into the input S3 bucket to send to Tigergraph
+    - it starts a new AWS Comprehend Targeted Sentiment job
+
+- Pushing the CSVs into the input bucket would trigger a lambda function that's responsible for converting them to edges and vertices in Tigergraph
+
+- Once the AWS Comprehend job is completed, it would create a `output.tar.gz` file inside the output S3 bucket.
+- The new `.tar.gz` would trigger a lambda function that's responsible for converting targeted sentiment analysis results into edges and vertices in Tigergraph
+
+- News content is queried by keywords that's produced by the analysis
