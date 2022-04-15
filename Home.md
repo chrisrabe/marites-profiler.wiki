@@ -54,19 +54,65 @@ _You need these if you want to keep your free-tier solution alive forever._
 
 ### Instructions
 
-#### Step 1: Set up your graph schema
+Inside the repository, you should see four folders
 
+1. init -> contains logic for the initial step for the set up
+2. marites-cdk -> contains the CDK stack for generating your AWS infrastructure
+3. marites-ui -> contains frontend code that's deployed to NextJS
+4. notebooks -> contains Jupyter notebooks I used to experiment and build my functions
+
+#### Step 1: Set up your graph schema and secret
+1. Go into the `init`
+2. Create a `.env` file which contains the following:
+```
+TG_HOST=XXX # tigergraph cloud host
+TG_PASSWORD=XXX # tigergraph password
+```
+3. Install all dependencies `pip install -r requirements.txt`
+4. Run the `setup-graph.py` script - `python3 setup-graph.py`
+5. Create a [Tigergraph secret](https://docs.tigergraph.com/cloud/access-solution/rest-requests) and copy the value to a notepad somewhere
 
 #### Step 2: Setting up AWS infrastructure
 
+**For this step, you need to make sure that your AWS CLI is configured to an admin account beforehand**
+
 1. Go into the `marites-cdk` folder
-2. Create a `.env` file with the following contents
+2. Install dependencies `npm install`
+3. Create the CDK cloud formation templates using `npm run cdk -- synth`
+4. Deploy the initial stack `npm run cdk -- deploy` *note: if this fails, delete the MaritesCDK stack for your region in cloud formation then restart
+5. Grab a cup of coffee or tea (deployment takes a while - roughly 5 minutes)
+6. Retrieve the ARN for the `Role-Comprehend-DataAccess` role using AWS CLI (copy the Arn property value of the output of this command)
 ```
-BEARER_TOKEN=AAAAAAAAAAAAAAAAAAAAADItbAEAAAAA47lEuRMvsGtSyR7HTviSAj3qKHI%3DosDHilxRzMSOXUEMCvwWhrn7Z2d2o7T371h4i0jc5WuyZiawru
-DATA_ACCESS_ROLE=arn:aws:iam::368767127050:role/Role-Comprehend-DataAccess
-TG_HOST=XXX
-TG_PASSWORD=XXXX
-TG_SECRET=XXXXX
+aws iam get-role --role-name Role-Comprehend-DataAccess
 ```
+7. Inside `marites-cdk` create a `.env` file with the following contents:
+```
+BEARER_TOKEN=XXX # twitter bearer token
+DATA_ACCESS_ROLE=XXX # Role-Comprehend-DataAccess Arn
+TG_HOST=XXX # tigergraph host URL
+TG_PASSWORD=XXX # tigergraph password
+TG_SECRET=XXX # tigergraph secret
+```
+8. Generate your cloud formation template with the new configuration `npm run cdk -- synth`
+9. Redeploy with the changes `npm run cdk -- deploy`
+
+#### Step 3: Bypass Tigergraph free-tier service limits
+
+By default, the free version of Tigergraph comes with a [service limit](https://docs.tigergraph.com/cloud/reference/service-limits) where the instance automatically turns off after 1 hour of no activity, and deleted after 7 days of no activity. Users have to manually turn them on. This kinda sucks for demo purposes because you'd have to keep a vigilant eye on whether the instance is turned on. Luckily, [heroku workers](https://devcenter.heroku.com/articles/background-jobs-queueing) is here to save the day.
+
+1. Log into heroku `heroku login`
+2. Create a new app `heroku create -a marites-worker`
+3. Initialise git locally `git init`
+4. Create heroku remote `heroku git:remote -a marites-worker`
+5. Add everything to repo `git add .`
+6. Commit `git commit -m "create worker"`
+7. Push to heroku `git push heroku master`
+
+8. Go into your Heroku dashboard and select your application
+9. Go into settings and configure your environment variables
+
+![Screen Shot 2022-04-15 at 6 16 52 pm](https://user-images.githubusercontent.com/11940900/163545193-55126d32-85db-4f03-bf39-281d2d303df8.png)
+
+10. Set environment variables for `TG_HOST` and `TG_PASSWORD`
 
 ## <a name="architecture"></a>Architecture
