@@ -35,3 +35,38 @@ At the time of writing this, [Amazon released a new feature for Amazon Comprehen
 My solution (the Marites Profiler) would use this new feature to determine the user's overall interest by analysing their Twitter posts and the posts of their followers. This data is placed into Tigergraph so that I can retrieve the relationships between users and interests in an efficient manner.
 
 ## <a name="getting-started"></a>Getting Started
+
+### Pre-requisites
+- [Python 3 and Pip](https://www.python.org/downloads/)
+- [NodeJS and AWS](https://nodejs.org/en/download/)
+- [Created a free-tier Tigergraph solution](https://docs.tigergraph.com/cloud/start/overview)
+- [Amazon account with AdminAccess permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-group.html)
+- [Installed AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html)
+- [Installed AWS CDK](https://docs.aws.amazon.com/cdk/v2/guide/getting_started.html)
+- [Installed Docker Desktop](https://docs.docker.com/desktop/)
+- [Registered for Twitter API access and generated API key](https://developer.twitter.com/en/docs/twitter-api)
+
+#### Optional
+_You need these if you want to keep your free-tier solution alive forever._
+
+- [Heroku account](https://signup.heroku.com/)
+- [Installed Heroku CLI](https://devcenter.heroku.com/articles/heroku-cli)
+
+### Instructions
+
+#### Step 1: Set up your graph schema
+
+
+#### Step 2: Setting up AWS infrastructure
+
+1. Go into the `marites-cdk` folder
+2. Create a `.env` file with the following contents
+```
+BEARER_TOKEN=AAAAAAAAAAAAAAAAAAAAADItbAEAAAAA47lEuRMvsGtSyR7HTviSAj3qKHI%3DosDHilxRzMSOXUEMCvwWhrn7Z2d2o7T371h4i0jc5WuyZiawru
+DATA_ACCESS_ROLE=arn:aws:iam::368767127050:role/Role-Comprehend-DataAccess
+TG_HOST=XXX
+TG_PASSWORD=XXXX
+TG_SECRET=XXXXX
+```
+
+## <a name="architecture"></a>Architecture
