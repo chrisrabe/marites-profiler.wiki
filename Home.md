@@ -19,7 +19,7 @@ Personalisation refers to the action of tailoring a business' content or offerin
 
 Most businesses approach personalisation in two ways; historical based personalisation and session based personalisation. 
 
-Historical based personalisation is when applications analyse the user's activity since their account was created to provide tailored recommendations. The more the user uses the application, the better the recommendations get. Music recommendations by Spotify is an example of this.
+Historical based personalisation is when applications analyse the user's activity since the time they registered to provide tailored recommendations. The more the user uses the application, the better the recommendations get. Music recommendations by Spotify is an example of this.
 
 Session based personalisation is when applications provide recommendations based on the user's activity in their current session. For example, whenever you're browsing items in Amazon, the website slowly starts recommending items that are based on what you've recently searched.
 
